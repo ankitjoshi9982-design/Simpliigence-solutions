@@ -291,7 +291,7 @@ p { text-wrap: pretty; }
     transition: transform .3s var(--ease), opacity .3s var(--ease), visibility 0s .3s;
   }
   .nav__links.is-open { transform: none; opacity: 1; visibility: visible; transition-delay: 0s; }
-  .nav__link { padding: 14px 16px; font-size: 1.0625rem; border-radius: 12px; }
+  .nav__link { display: block; padding: 14px 16px; font-size: 1.0625rem; border-radius: 12px; }
   .nav__link[aria-current="page"] { background: rgba(115,161,226,.08); }
   .nav__link[aria-current="page"]::after { left: 6px; top: 50%; bottom: auto; width: 3px; height: 18px; transform: translateY(-50%); }
   .nav__cta { margin: 10px 0 0; }
@@ -608,7 +608,7 @@ select.input option { background: var(--surface-solid); color: var(--text); }
 .company dl div { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px dashed var(--border); }
 .company dl div:last-child { border-bottom: 0; padding-bottom: 0; }
 .company dt { color: var(--dim); }
-.company dd { color: var(--text-2); font-family: var(--f-head); font-size: .85rem; font-weight: 500; text-align: right; word-break: break-all; }
+.company dd { color: var(--text-2); font-family: var(--f-head); font-size: .9375rem; font-weight: 500; text-align: right; word-break: break-all; }
 .company__name { font-family: var(--f-head); color: var(--text); font-weight: 600; margin-bottom: 16px; }
 
 /* ---------- Legal ---------- */
