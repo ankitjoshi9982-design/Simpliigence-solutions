@@ -1,6 +1,14 @@
 <?php
 /* Template Name: Contact */
-defined( 'ABSPATH' ) || exit; get_header(); ?>
+defined( 'ABSPATH' ) || exit;
+get_header();
+if ( simpliigence_is_elementor_page() ) :
+	while ( have_posts() ) :
+		the_post();
+		the_content();
+	endwhile;
+else :
+?>
 <section class="page-hero" aria-labelledby="contact-title">
   <div class="wrap page-hero__inner">
     <p class="eyebrow reveal">Contact</p>
@@ -75,4 +83,5 @@ defined( 'ABSPATH' ) || exit; get_header(); ?>
     </aside>
   </div>
 </section>
-<?php get_footer();
+<?php endif;
+get_footer();

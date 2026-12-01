@@ -7,8 +7,6 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-const SIMPLIIGENCE_TOPICS = array( 'Choosing licences', 'Planning seat numbers', 'Purchase or renewal', 'Reviewing existing licences', 'Something else' );
-
 add_action( 'init', function () {
 	register_post_type( 'simpliigence_enquiry', array(
 		'labels'          => array(
@@ -33,6 +31,9 @@ add_action( 'admin_post_simpliigence_contact', 'simpliigence_handle_contact' );
 
 function simpliigence_handle_contact() {
 	$back = simpliigence_page_url( 'contact' );
+	if ( ! empty( $_POST['_back'] ) ) {
+		$back = wp_validate_redirect( esc_url_raw( wp_unslash( $_POST['_back'] ) ), $back );
+	}
 	$fail = function ( $code ) use ( $back ) {
 		wp_safe_redirect( add_query_arg( 'form', $code, $back ) . '#contact-form' );
 		exit;
@@ -55,7 +56,7 @@ function simpliigence_handle_contact() {
 	$f['message'] = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';
 	$f['email']   = sanitize_email( $f['email'] );
 
-	if ( '' === $f['name'] || ! is_email( $f['email'] ) || '' === $f['message'] || ! in_array( $f['topic'], SIMPLIIGENCE_TOPICS, true ) ) {
+	if ( '' === $f['name'] || ! is_email( $f['email'] ) || '' === $f['message'] || '' === $f['topic'] || strlen( $f['topic'] ) > 120 || strlen( $f['name'] ) > 200 || strlen( $f['message'] ) > 10000 ) {
 		$fail( 'invalid' );
 	}
 

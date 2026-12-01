@@ -61,9 +61,9 @@ write("assets/js/main.js", js)
 write("style.css", """/*
 Theme Name: Simpliigence Solutions
 Theme URI: https://www.simpliigencesolutions.com/
-Description: Custom dark theme for Simpliigence Solutions. Hand-coded, no page builder: Home, About Us and Contact templates, self-hosted Inter and Source Sans 3 fonts, built-in contact form, structured data.
-Version: 1.0.0
-Requires at least: 6.3
+Description: Custom dark theme for Simpliigence Solutions with Elementor support: Simpliigence widgets for every section, pre-built Home, About Us and Contact pages, self-hosted Inter and Source Sans 3 fonts, built-in contact form, structured data.
+Version: 2.0.0
+Requires at least: 6.5
 Requires PHP: 7.4
 License: Proprietary
 Text Domain: simpliigence
@@ -142,9 +142,12 @@ write("footer.php", """<?php defined( 'ABSPATH' ) || exit; ?>
 """)
 
 # ---- templates
-write("front-page.php", "<?php defined( 'ABSPATH' ) || exit; get_header(); ?>\n" + main_of("index.html") + "\n<?php get_footer();\n")
+EL_OPEN = "if ( simpliigence_is_elementor_page() ) :\n\twhile ( have_posts() ) :\n\t\tthe_post();\n\t\tthe_content();\n\tendwhile;\nelse :\n?>\n"
+EL_CLOSE = "\n<?php endif;\nget_footer();\n"
 
-write("page-about-us.php", "<?php\n/* Template Name: About Us */\ndefined( 'ABSPATH' ) || exit; get_header(); ?>\n" + main_of("about.html") + "\n<?php get_footer();\n")
+write("front-page.php", "<?php\ndefined( 'ABSPATH' ) || exit;\nget_header();\n" + EL_OPEN + main_of("index.html") + EL_CLOSE)
+
+write("page-about-us.php", "<?php\n/* Template Name: About Us */\ndefined( 'ABSPATH' ) || exit;\nget_header();\n" + EL_OPEN + main_of("about.html") + EL_CLOSE)
 
 contact = main_of("contact.html")
 contact = contact.replace(
@@ -156,10 +159,11 @@ contact = contact.replace(
         <input type="hidden" name="_ts" value="<?php echo esc_attr( time() ); ?>">
         <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>''')
 assert "admin-post.php" in contact, "contact form markup changed; update build_wp_theme.py"
-write("page-contact.php", "<?php\n/* Template Name: Contact */\ndefined( 'ABSPATH' ) || exit; get_header(); ?>\n" + contact + "\n<?php get_footer();\n")
+write("page-contact.php", "<?php\n/* Template Name: Contact */\ndefined( 'ABSPATH' ) || exit;\nget_header();\n" + EL_OPEN + contact + EL_CLOSE)
 
 # Generic pages (Privacy Policy, anything added later): title + editor content
 write("page.php", """<?php defined( 'ABSPATH' ) || exit; get_header(); ?>
+<?php if ( simpliigence_is_elementor_page() ) : while ( have_posts() ) : the_post(); the_content(); endwhile; else : ?>
 <?php while ( have_posts() ) : the_post(); ?>
 <section class="page-hero">
   <div class="wrap legal">
@@ -170,6 +174,7 @@ write("page.php", """<?php defined( 'ABSPATH' ) || exit; get_header(); ?>
   </div>
 </section>
 <?php endwhile; ?>
+<?php endif; ?>
 <?php get_footer();
 """)
 shutil.copy(os.path.join(THEME, "page.php"), os.path.join(THEME, "index.php"))

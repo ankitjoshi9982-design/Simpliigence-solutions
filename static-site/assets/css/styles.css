@@ -429,7 +429,7 @@ p { text-wrap: pretty; }
 .card p { color: var(--muted); }
 
 /* ---------- Steps ---------- */
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; position: relative; counter-reset: step; }
+.steps { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: 20px; position: relative; counter-reset: step; }
 .steps::before {
   content: ""; position: absolute; left: 10%; right: 10%; top: 36px; height: 1px;
   background: linear-gradient(90deg, transparent, rgba(115,161,226,.5), transparent);
@@ -628,6 +628,19 @@ select.input option { background: var(--surface-solid); color: var(--text); }
 .footer__col a:hover { color: var(--sky); }
 .footer__bottom { border-top: 1px solid var(--border); padding-block: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: .875rem; color: var(--dim); }
 .footer__bottom p { line-height: 1.6; }
+
+/* ---------- Elementor ---------- */
+.hero__grid--solo { grid-template-columns: 1fr; max-width: 900px; }
+.elementor .sg-wrap.e-con, .elementor .sg-wrap.e-con > .e-con-inner {
+  --padding-top: 0px; --padding-right: 0px; --padding-bottom: 0px; --padding-left: 0px;
+  --gap: 0px; --row-gap: 0px; --column-gap: 0px; --content-width: 100%; --container-max-width: 100%; --width: 100%;
+  padding: 0; max-width: 100%; display: block;
+}
+.elementor .sg-wrap .elementor-widget, .elementor .sg-wrap .elementor-widget-container { width: 100%; margin: 0; padding: 0; }
+.elementor-section.sg-wrap > .elementor-container { max-width: 100%; }
+.elementor-section.sg-wrap .elementor-column > .elementor-widget-wrap { padding: 0; }
+.elementor-widget:not(:last-child) { --kit-widget-spacing: 0px; }
+.elementor-editor-active .reveal, .elementor-editor-preview .reveal { opacity: 1 !important; transform: none !important; }
 
 /* ---------- Reveal on scroll (progressive enhancement) ---------- */
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0s); }

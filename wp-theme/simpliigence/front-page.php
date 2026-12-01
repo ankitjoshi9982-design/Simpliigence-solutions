@@ -1,4 +1,13 @@
-<?php defined( 'ABSPATH' ) || exit; get_header(); ?>
+<?php
+defined( 'ABSPATH' ) || exit;
+get_header();
+if ( simpliigence_is_elementor_page() ) :
+	while ( have_posts() ) :
+		the_post();
+		the_content();
+	endwhile;
+else :
+?>
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero__grid">
     <div class="hero__copy">
@@ -128,4 +137,5 @@
     </div>
   </div>
 </section>
-<?php get_footer();
+<?php endif;
+get_footer();

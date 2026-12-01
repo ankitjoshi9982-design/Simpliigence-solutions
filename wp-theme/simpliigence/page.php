@@ -1,4 +1,5 @@
 <?php defined( 'ABSPATH' ) || exit; get_header(); ?>
+<?php if ( simpliigence_is_elementor_page() ) : while ( have_posts() ) : the_post(); the_content(); endwhile; else : ?>
 <?php while ( have_posts() ) : the_post(); ?>
 <section class="page-hero">
   <div class="wrap legal">
@@ -9,4 +10,5 @@
   </div>
 </section>
 <?php endwhile; ?>
+<?php endif; ?>
 <?php get_footer();
