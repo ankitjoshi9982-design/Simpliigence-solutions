@@ -62,7 +62,7 @@ write("style.css", """/*
 Theme Name: Simpliigence Solutions
 Theme URI: https://www.simpliigencesolutions.com/
 Description: Custom dark theme for Simpliigence Solutions with Elementor support: Simpliigence widgets for every section, pre-built Home, About Us and Contact pages, self-hosted Inter and Source Sans 3 fonts, built-in contact form, structured data.
-Version: 2.0.2
+Version: 2.0.3
 Requires at least: 6.5
 Requires PHP: 7.4
 License: Proprietary
@@ -85,7 +85,7 @@ add_action( 'wp_body_open', 'simpliigence_sprite', 1 );
 
 /**
  * Logo: uses the Custom Logo from Appearance -> Customize -> Site Identity when set,
- * otherwise the built-in "Simpliigence Solutions" wordmark.
+ * otherwise the text "Simpliigence Solutions" in Inter.
  */
 function simpliigence_logo( $where = 'h' ) {{
 	$home = esc_url( home_url( '/' ) );
@@ -95,8 +95,7 @@ function simpliigence_logo( $where = 'h' ) {{
 		echo '<a class="logo logo--custom" href="' . $home . '" aria-label="Simpliigence Solutions — home">' . $img . '</a>';
 		return;
 	}}
-	$mark = 'h' === $where ? '{logo_h}' : '{logo_f}';
-	echo '<a class="logo" href="' . $home . '" aria-label="Simpliigence Solutions — home">' . $mark . '<span class="logo__text"><span class="logo__name">Simpl<span class="ii">ii</span>gence</span><span class="logo__sub">Solutions</span></span></a>';
+	echo '<a class="logo" href="' . $home . '" aria-label="Simpliigence Solutions — home"><span class="logo__wordmark">Simpliigence Solutions</span></a>';
 }}
 """)
 

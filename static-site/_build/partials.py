@@ -5,7 +5,8 @@ SITE = "https://www.simpliigencesolutions.com"
 LOGO_MARK = """<svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="lg-{id}" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#73A1E2"/><stop offset=".5" stop-color="#2A63C4"/><stop offset="1" stop-color="#1F4A90"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg-{id})"/><rect x=".5" y=".5" width="39" height="39" rx="10.5" fill="none" stroke="#fff" stroke-opacity=".22"/><path d="M27.5 12.5H17a4.25 4.25 0 0 0 0 8.5h6a4.25 4.25 0 0 1 0 8.5H12.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="29.5" r="2.1" fill="#C7D9F3"/></svg>"""
 
 def logo(id_):
-    return f"""<a class="logo" href="index.html" aria-label="Simpliigence Solutions — home">{LOGO_MARK.format(id=id_)}<span class="logo__text"><span class="logo__name">Simpl<span class="ii">ii</span>gence</span><span class="logo__sub">Solutions</span></span></a>"""
+    return '<a class="logo" href="index.html" aria-label="Simpliigence Solutions — home"><span class="logo__wordmark">Simpliigence Solutions</span></a>'
+
 
 SPRITE = """<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>

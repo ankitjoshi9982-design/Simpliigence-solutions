@@ -29,7 +29,7 @@ add_action( 'wp_body_open', 'simpliigence_sprite', 1 );
 
 /**
  * Logo: uses the Custom Logo from Appearance -> Customize -> Site Identity when set,
- * otherwise the built-in "Simpliigence Solutions" wordmark.
+ * otherwise the text "Simpliigence Solutions" in Inter.
  */
 function simpliigence_logo( $where = 'h' ) {
 	$home = esc_url( home_url( '/' ) );
@@ -39,6 +39,5 @@ function simpliigence_logo( $where = 'h' ) {
 		echo '<a class="logo logo--custom" href="' . $home . '" aria-label="Simpliigence Solutions — home">' . $img . '</a>';
 		return;
 	}
-	$mark = 'h' === $where ? '<svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="lg-h" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#73A1E2"/><stop offset=".5" stop-color="#2A63C4"/><stop offset="1" stop-color="#1F4A90"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg-h)"/><rect x=".5" y=".5" width="39" height="39" rx="10.5" fill="none" stroke="#fff" stroke-opacity=".22"/><path d="M27.5 12.5H17a4.25 4.25 0 0 0 0 8.5h6a4.25 4.25 0 0 1 0 8.5H12.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="29.5" r="2.1" fill="#C7D9F3"/></svg>' : '<svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="lg-f" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#73A1E2"/><stop offset=".5" stop-color="#2A63C4"/><stop offset="1" stop-color="#1F4A90"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg-f)"/><rect x=".5" y=".5" width="39" height="39" rx="10.5" fill="none" stroke="#fff" stroke-opacity=".22"/><path d="M27.5 12.5H17a4.25 4.25 0 0 0 0 8.5h6a4.25 4.25 0 0 1 0 8.5H12.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="29.5" r="2.1" fill="#C7D9F3"/></svg>';
-	echo '<a class="logo" href="' . $home . '" aria-label="Simpliigence Solutions — home">' . $mark . '<span class="logo__text"><span class="logo__name">Simpl<span class="ii">ii</span>gence</span><span class="logo__sub">Solutions</span></span></a>';
+	echo '<a class="logo" href="' . $home . '" aria-label="Simpliigence Solutions — home"><span class="logo__wordmark">Simpliigence Solutions</span></a>';
 }
